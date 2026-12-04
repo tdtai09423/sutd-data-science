@@ -5,8 +5,8 @@
 <title>Dengue Surge Warning, Singapore</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
-  Browser slide deck. Open from this folder; figures load from ../visualize/figures,
-  ../pipeline/outputs/figures and ./img.
+  Browser slide deck. Open from this folder; figures are copies kept in ./img (originals in ../visualize/figures
+  and ../pipeline/outputs/figures).
   Keys: Right / Space = next, Left = previous, Home / End,
         N = speaker notes, O = overview, F = fullscreen, T = start/reset timer.
   Click a figure to enlarge it. Presenters are set in SPEAKERS at the bottom.
@@ -118,7 +118,7 @@
 
 <section class="slide" data-speaker="1" data-notes="This is the full series. Two things stand out. First, dengue comes in waves that last months, so this week is a strong guide to next week. Second, the peaks are very different in size, from about 400 to almost 1,800 cases a week. On the log scale, bottom panel, the slope is the growth rate, which is why we model log counts.">
   <h2>Dengue comes in long waves of very different size</h2>
-  <div class="fig"><img src="../pipeline/outputs/figures/eda_cases_timeseries.png" alt="Weekly dengue cases"></div>
+  <div class="fig"><img src="img/eda_cases_timeseries.png" alt="Weekly dengue cases"></div>
   <div class="notes">
     <p><b>Waves last months,</b> so this week already says a lot about next week.</p>
     <p><b>Peaks range</b> from 400 to 1,791 cases a week.</p>
@@ -128,7 +128,7 @@
 
 <section class="slide" data-speaker="1" data-notes="By week of year, cases tend to rise mid-year, around weeks 22 to 30. But look at the spread: the boxes and whiskers are far wider than the differences between medians. So season gives a weak baseline, not a forecast by itself.">
   <h2>A mid-year season, with a wide spread between years</h2>
-  <div class="fig"><img src="../visualize/figures/10a_eda_seasonality.png" alt="Cases by week of year"></div>
+  <div class="fig"><img src="img/10a_eda_seasonality.png" alt="Cases by week of year"></div>
   <div class="notes">
     <p>Cases tend to rise around weeks 22–30.</p>
     <p>The spread between years is much larger than the seasonal shift, so the calendar alone predicts poorly.</p>
@@ -137,7 +137,7 @@
 
 <section class="slide" data-speaker="1" data-notes="Weather: correlations between log cases and lagged weather stay below about 0.27, and for growth the signs flip with the lag. Hot months are also dengue months, so part of this may simply be season. So we test weather as a hypothesis rather than assuming it helps.">
   <h2>Weather correlations are weak and change with the lag</h2>
-  <div class="fig"><img src="../visualize/figures/10b_eda_weather_lag_corr.png" alt="Lagged weather correlations"></div>
+  <div class="fig"><img src="img/10b_eda_weather_lag_corr.png" alt="Lagged weather correlations"></div>
   <div class="notes">
     <p>No lag reaches |r| = 0.3.</p>
     <p>For growth (right), signs flip as the lag changes.</p>
@@ -148,7 +148,7 @@
 <section class="slide" data-speaker="1" data-notes="What counts as a surge? We fixed three definitions before modelling. A: above mean plus 2 standard deviations of the last 52 weeks. S: above the 90th percentile of the same season in earlier years. G: a fast rise, at least 25 percent and 50 cases. Onset versions only count weeks that are not already above the threshold: that is real early warning. The definitions pick quite different weeks, so we report each separately. Now my teammate will explain the models.">
   <h2>What counts as a surge</h2>
   <div class="two" style="grid-template-columns:1fr 1fr">
-    <div class="fig"><img src="../visualize/figures/01_cases_and_surge_definitions.png" alt="Surge definitions"></div>
+    <div class="fig"><img src="img/01_cases_and_surge_definitions.png" alt="Surge definitions"></div>
     <div class="side">
       <table class="t">
         <tr><td style="width:22%"><b>A</b> threshold</td><td>above the mean + 2 SD of the past 52 weeks</td></tr>
@@ -198,7 +198,7 @@
 
 <section class="slide" data-speaker="2" data-notes="Here is every model on every target. Numbers are PR-AUC; blue means better than persistence, red worse. For level surges A and S, persistence already scores 0.93 and 0.97 and nothing beats it clearly. Weather-only models are close to the base rate. The blue cells are growth and S-onset, where count models help. Note the number of positives under each column.">
   <h2>Few models beat "same as this week"</h2>
-  <div class="fig"><img src="../visualize/figures/03_pr_auc_vs_persistence_all_targets.png" alt="PR-AUC heatmap"></div>
+  <div class="fig"><img src="img/03_pr_auc_vs_persistence_all_targets.png" alt="PR-AUC heatmap"></div>
   <div class="notes">
     <p><b>A and S:</b> persistence scores 0.93 and 0.97; the best models only tie.</p>
     <p><b>Weather alone:</b> 0.34 and 0.16, close to the base rate.</p>
@@ -208,7 +208,7 @@
 
 <section class="slide" data-speaker="2" data-notes="With 95 percent intervals at h equals 1. Red dashed is persistence, dotted is no skill. For A and S, intervals of the good models overlap persistence: no real gain. For growth, ridge on log counts reaches 0.26 against 0.17 for persistence, and it beats persistence in 98 percent of bootstrap draws. Adding weather to cases does not help. I will now hand over for decision use and the final checks.">
   <h2>Next week (<i>h</i> = 1), with 95 % intervals</h2>
-  <div class="fig"><img src="../visualize/figures/02_pr_auc_ci_h1.png" alt="PR-AUC with CI"></div>
+  <div class="fig"><img src="img/02_pr_auc_ci_h1.png" alt="PR-AUC with CI"></div>
   <div class="notes">
     <p><b>A and S:</b> intervals overlap persistence (red line), so no clear gain.</p>
     <p><b>Growth:</b> ridge on log counts 0.26 vs 0.17 for persistence, ahead in 98 % of bootstrap draws.</p>
@@ -219,7 +219,7 @@
 <!-- Presenter 3: decision use and conclusion (slides 13-18) -->
 <section class="slide" data-speaker="3" data-notes="For a decision maker, what matters is how many surges you catch for how many alarms per year. Each point is a cost ratio from 1 to 9. At the 4 to 1 ratio, about 9 to 12 alarms a year catch roughly 85 to 98 percent of A and S surge weeks, and the seasonal baseline is far below. For growth the curves are lower: more alarms buy limited recall.">
   <h2>How many alarms a year, for how many surges caught</h2>
-  <div class="fig"><img src="../visualize/figures/06_alarm_tradeoff_h1.png" alt="Alarm trade-off"></div>
+  <div class="fig"><img src="img/06_alarm_tradeoff_h1.png" alt="Alarm trade-off"></div>
   <div class="notes">
     <p><b>A and S:</b> at a 4 : 1 cost ratio, about 9–12 alarms a year catch 85–98 % of surge weeks.</p>
     <p><b>Growth</b> is harder: extra alarms buy little recall.</p>
@@ -229,7 +229,7 @@
 
 <section class="slide" data-speaker="3" data-notes="2022, reported separately. The ranking holds: persistence and the selected models are near 0.97 to 0.98 for A and S; for growth, ridge again beats persistence, 0.31 versus 0.14, but with only 8 positive weeks. Onset targets had only two positives in 2022, too few to compare. And 2022 was seen during early exploration, so this is a final-period check, not a pristine test.">
   <h2>2022: the same ranking</h2>
-  <div class="fig"><img src="../visualize/figures/12_final_test_holdout_h1.png" alt="2022 check"></div>
+  <div class="fig"><img src="img/12_final_test_holdout_h1.png" alt="2022 check"></div>
   <div class="notes">
     <p><b>A and S:</b> persistence and the selected model both reach 0.97–0.98.</p>
     <p><b>Growth:</b> ridge 0.31 vs persistence 0.14, from 8 positive weeks.</p>
@@ -240,7 +240,7 @@
 <section class="slide" data-speaker="3" data-notes="A failure case. In July 2022 the Poisson model forecast about 1,400 cases and raised an onset alarm, but the wave had just peaked and only 918 cases came. The model extrapolated recent growth through the turning point. It also missed the January onset by a hair, P of 0.18 against the 0.2 threshold. That raised our follow-up question: can we tell when a wave turns?">
   <h2>Where it goes wrong: an alarm at the 2022 peak</h2>
   <div class="two" style="grid-template-columns:1.45fr .55fr">
-    <div class="fig"><img src="../visualize/figures/11_model_best_surge_thronset_h1.png" alt="Failure case"></div>
+    <div class="fig"><img src="img/11_model_best_surge_thronset_h1.png" alt="Failure case"></div>
     <div class="side">
       <p class="muted" style="font-size:16px">A-onset, <i>h</i> = 1, Poisson GLM</p>
       <p>4 July 2022: forecast 1,383 cases, <i>P</i> = 0.52, so an alarm.</p>
@@ -266,7 +266,7 @@
       <p style="margin-top:14px">There is no fixed level at which a wave stops.</p>
       <p>Four weeks ahead, PR-AUC for "cases fall by 20 %": best 0.56, seasonal 0.45, momentum 0.28.</p>
     </div>
-    <div class="fig"><img src="../pipeline/outputs/figures/peak_05_peak_aligned.png" alt="Peak-aligned decline probabilities"></div>
+    <div class="fig"><img src="img/peak_05_peak_aligned.png" alt="Peak-aligned decline probabilities"></div>
   </div>
   <p class="muted" style="font-size:16px;margin:6px 0 0">Features follow the SIR idea (slowing growth, cumulative cases, wave length). Probabilities rise mostly at or after the peak.</p>
 </section>
@@ -304,7 +304,7 @@
     <li>Figures: <code>pipeline/.venv/bin/python visualize/make_visuals.py</code>; sources in <code>pipeline/data/raw/MANIFEST.json</code>; AI use in <code>AI_USE.md</code></li>
     <li>Contributions: <span class="acc">[to be completed by the group]</span></li>
   </ul>
-  <div class="fig"><img src="../pipeline/outputs/figures/peak_03_pr_auc.png" alt="Decline PR-AUC"></div>
+  <div class="fig"><img src="img/peak_03_pr_auc.png" alt="Decline PR-AUC"></div>
 </section>
 
 </div></div>
