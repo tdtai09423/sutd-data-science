@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dengue Surge Warning — Singapore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  HTML presentation deck. Open in a browser from this folder (figures are loaded from
+  ../visualize/figures, ../pipeline/outputs/figures and ./img).
+  Keys:  → / Space / PageDown = next,  ← / PageUp = previous,  Home / End,
+         N = speaker notes,  O = overview,  F = fullscreen,  T = start/reset speaker timer.
+  Click any figure to enlarge it. Speaker names: edit SPEAKERS below.
+-->
+<style>
+  :root{
+    --ink:#1d2430; --muted:#5d6878; --line:#e3e7ee; --bg:#f5f7fa;
+    --accent:#c0392b; --blue:#2f6fb5; --green:#2e8b57; --amber:#d9822b;
+    --s1:#2f6fb5; --s2:#2e8b57; --s3:#b5482f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#20242b;font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .deck{position:relative;width:1280px;height:720px;flex:0 0 auto;transform-origin:center center}
+  section.slide{position:absolute;inset:0;background:#fff;padding:56px 72px 48px;display:none;flex-direction:column;overflow:hidden;border-radius:6px}
+  section.slide.active{display:flex;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:46px;line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+  h2{font-size:34px;margin:0 0 18px;letter-spacing:-.3px}
+  h2 small{font-size:18px;color:var(--muted);font-weight:400;margin-left:10px}
+  p,li{font-size:22px;line-height:1.4}
+  .muted{color:var(--muted)}
+  .chip{position:absolute;top:18px;right:24px;font-size:13px;font-weight:600;color:#fff;padding:4px 12px;border-radius:20px;letter-spacing:.3px}
+  .pageno{position:absolute;bottom:14px;right:24px;font-size:13px;color:#9aa3b0}
+  .section-tag{position:absolute;top:20px;left:72px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#9aa3b0}
+  .fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .fig img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+  .take{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}
+  .pill{background:var(--bg);border-left:5px solid var(--blue);padding:10px 16px;border-radius:6px;font-size:19px;line-height:1.35;flex:1;min-width:250px}
+  .pill.red{border-color:var(--accent)} .pill.green{border-color:var(--green)} .pill.amber{border-color:var(--amber)}
+  .pill b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:2px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr}
+  .card{background:var(--bg);border-radius:10px;padding:18px 20px;border-top:5px solid var(--blue)}
+  .card h3{margin:0 0 8px;font-size:21px}
+  .card p{margin:0;font-size:18px;color:#3a4352}
+  .card .big{font-size:44px;margin-bottom:8px}
+  .big{font-size:58px;font-weight:700;color:var(--blue);line-height:1}
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;flex:1;min-height:0}
+  .two .fig{height:100%}
+  .q{font-size:36px;line-height:1.3;font-weight:600;border-left:8px solid var(--accent);padding:6px 0 6px 26px;margin:30px 0}
+  .formula{font-family:Georgia,serif;font-size:26px;background:#fff7ec;border:1px solid #f0d3a8;border-radius:10px;padding:14px 22px;text-align:center}
+  table.mini{border-collapse:collapse;font-size:19px}
+  table.mini td,table.mini th{padding:6px 14px;border-bottom:1px solid var(--line);text-align:left}
+  table.mini th{color:var(--muted);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.8px}
+  .map{display:grid;grid-template-columns:1fr 40px 1fr;gap:10px 0;align-items:center}
+  .map .sig{background:var(--bg);padding:12px 16px;border-radius:8px;font-size:19px}
+  .map .arr{text-align:center;font-size:24px;color:#9aa3b0}
+  .map .mod{background:#eef4fb;padding:12px 16px;border-radius:8px;font-size:19px;font-weight:600}
+  .map .mod.base{background:#f3f3f3}
+  .map .mod span{font-weight:400;color:var(--muted);font-size:16px}
+  ul.tight{margin:8px 0;padding-left:26px} ul.tight li{margin:6px 0}
+  .title-slide{justify-content:center;background:linear-gradient(135deg,#fff 0%,#fff 58%,#fdf1ee 100%)}
+  .names{display:flex;gap:26px;margin-top:34px}
+  .names div{font-size:20px;padding-left:12px;border-left:5px solid}
+  /* notes, overview, zoom */
+  #notes{position:fixed;left:0;right:0;bottom:0;background:#111;color:#eee;padding:14px 24px;font-size:17px;line-height:1.45;display:none;max-height:32vh;overflow:auto;z-index:20;border-top:3px solid #444}
+  #notes .who{font-weight:700;margin-right:10px}
+  #timer{position:fixed;top:10px;left:12px;color:#ddd;font:600 14px monospace;z-index:25;display:none;background:#0008;padding:4px 8px;border-radius:4px}
+  #overview{position:fixed;inset:0;background:#20242bf2;z-index:30;display:none;overflow:auto;padding:30px}
+  #overview .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  #overview .t{background:#fff;border-radius:6px;padding:10px 12px;cursor:pointer;font-size:14px;min-height:72px;border-top:5px solid}
+  #overview .t:hover{outline:3px solid #fff}
+  #zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:40;cursor:zoom-out}
+  #zoom img{max-width:96vw;max-height:94vh;background:#fff;border-radius:4px}
+  #progress{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);z-index:15;transition:width .3s}
+  @media print{
+    #stage{position:static;display:block} .deck{transform:none!important;width:1280px;height:auto}
+    section.slide{display:flex!important;position:relative;page-break-after:always;height:720px;animation:none}
+    #notes,#progress,#timer{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div class="deck" id="deck">
+
+<!-- ============ SPEAKER 1: problem and data ============ -->
+<section class="slide title-slide" data-speaker="1" data-notes="Hello everyone. Our project asks whether data a surveillance team already has, recent dengue counts and weather, can flag weeks with elevated surge risk in Singapore. I will cover the question and the data, my teammate will explain how we model and validate, and the last speaker presents the results.">
+  <div class="section-tag">42.510 Statistical Learning · Project 1.1</div>
+  <h1>Can recent surveillance and weather data<br>flag dengue surge risk?</h1>
+  <p class="muted" style="font-size:26px;margin:0">Singapore · weekly forecasts 1, 2 and 4 weeks ahead</p>
+  <div class="names" id="names"></div>
+</section>
+
+<section class="slide" data-speaker="1" data-notes="The decision question: at week t, using only information available by then, can we tell whether week t plus h will be a surge? We look at 1, 2 and 4 weeks ahead. This is a retrospective predictive study: we measure predictive association, not causes, and it is not a deployed alert.">
+  <div class="section-tag">1 · Question</div>
+  <h2>The decision question</h2>
+  <div class="q">Using only what is known at week <i>t</i>,<br>can we flag a surge at week <i>t + h</i>?</div>
+  <div class="grid g3">
+    <div class="card"><div class="big">h = 1</div><p>next week</p></div>
+    <div class="card"><div class="big">h = 2</div><p>two weeks ahead</p></div>
+    <div class="card"><div class="big">h = 4</div><p>one month ahead</p></div>
+  </div>
+  <p class="muted" style="margin-top:22px">Retrospective and predictive: not causal inference, not a live alert.</p>
+</section>
+
+<section class="slide" data-speaker="1" data-notes="Three public sources. Cases come from the MOH weekly bulletin on data.gov.sg, 2012 to 2022, 574 weeks with no gaps; dengue fever is the target and DHF is kept aside because it is rare. Rain and temperature come from the Changi station; humidity from Open-Meteo, checked against NEA's monthly figures. Temperature agrees well across sources, rainfall much less, which limits what weather can show.">
+  <div class="section-tag">2 · Data</div>
+  <h2>Data: national cases + local weather</h2>
+  <div class="grid g3" style="flex:1">
+    <div class="card"><h3>Cases · MOH bulletin</h3><p>data.gov.sg, 2012–2022<br><span class="big" style="font-size:44px">574</span> epi weeks<br>Target: dengue fever<br>DHF kept separate (rare)</p></div>
+    <div class="card" style="border-color:var(--green)"><h3>Weather · NEA/MSS</h3><p>Changi station S24<br>Daily rain + temperature<br>Aggregated to weeks<br>Lags 0–12 weeks</p></div>
+    <div class="card" style="border-color:var(--amber)"><h3>Humidity · Open-Meteo</h3><p>Checked vs NEA monthly RH<br>Source agreement:<br>temperature <b>r = 0.91</b><br>rainfall <b>r = 0.48</b></p></div>
+  </div>
+  <div class="take">
+    <div class="pill green"><b>Quality</b>0 missing / duplicate weeks · MOH re-releases differ by ≤ 8 cases/week</div>
+    <div class="pill amber"><b>Alignment</b>MOH Sun–Sat epi weeks keyed to the next Monday to match weather weeks</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="1" data-notes="This is the full series. Two things stand out. First, dengue comes in waves that last months, so this week is a strong guide to next week. Second, the peaks are very different in size, from about 400 to almost 1,800 cases a week. On the log scale, bottom panel, the slope is the growth rate, which is why we model log counts.">
+  <div class="section-tag">3 · Exploration</div>
+  <h2>Dengue comes in long, uneven waves</h2>
+  <div class="fig"><img src="../pipeline/outputs/figures/eda_cases_timeseries.png" alt="Weekly dengue cases"></div>
+  <div class="take">
+    <div class="pill"><b>Persistence</b>Waves last months → this week predicts next week</div>
+    <div class="pill amber"><b>Uneven peaks</b>400 to 1,791 cases/week</div>
+    <div class="pill green"><b>Log scale</b>Slope = growth rate</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="1" data-notes="By week of year, cases tend to rise mid-year, around weeks 22 to 30. But look at the spread: the boxes and whiskers are far wider than the differences between medians. So season gives a weak baseline, not a forecast by itself.">
+  <div class="section-tag">3 · Exploration</div>
+  <h2>A mid-year season, but huge year-to-year spread</h2>
+  <div class="fig"><img src="../visualize/figures/10a_eda_seasonality.png" alt="Cases by week of year"></div>
+  <div class="take">
+    <div class="pill"><b>Signal</b>Cases tend to rise around weeks 22–30</div>
+    <div class="pill red"><b>But</b>Spread ≫ seasonal difference → season alone is a weak predictor</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="1" data-notes="Weather: correlations between log cases and lagged weather stay below about 0.27, and for growth the signs flip with the lag. Hot months are also dengue months, so part of this may simply be season. So we test weather as a hypothesis rather than assuming it helps.">
+  <div class="section-tag">3 · Exploration</div>
+  <h2>Weather: weak, lag-dependent correlations</h2>
+  <div class="fig"><img src="../visualize/figures/10b_eda_weather_lag_corr.png" alt="Lagged weather correlations"></div>
+  <div class="take">
+    <div class="pill"><b>Size</b>|r| ≤ 0.27 at any lag</div>
+    <div class="pill amber"><b>Unstable</b>Signs flip for growth</div>
+    <div class="pill red"><b>Confounded</b>Hot months = dengue season → test, don't assume</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="1" data-notes="What counts as a surge? We fixed three definitions before modelling. A: above mean plus 2 standard deviations of the last 52 weeks. S: above the 90th percentile of the same season in earlier years. G: a fast rise, at least 25 percent and 50 cases. Onset versions only count weeks that are not already above the threshold: that is real early warning. The definitions pick quite different weeks, so we report each separately. Now my teammate will explain the models.">
+  <div class="section-tag">4 · Targets</div>
+  <h2>Three meanings of a "surge"</h2>
+  <div class="two">
+    <div class="fig"><img src="../visualize/figures/01_cases_and_surge_definitions.png" alt="Surge definitions"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <div class="pill"><b>A · threshold</b>y<sub>t+h</sub> &gt; mean + 2 SD of past 52 weeks</div>
+      <div class="pill green"><b>S · seasonal</b>y<sub>t+h</sub> &gt; p90 of the same season in earlier years</div>
+      <div class="pill amber"><b>G · growth</b>≥ 25 / 30 / 45 % rise and ≥ 50 cases</div>
+      <div class="pill red"><b>Onset</b>A or S, only when week t is not yet above → true early warning</div>
+      <p class="muted" style="font-size:17px;margin:4px 0 0">Fixed before modelling · overlap at h = 1: A–S 0.31, S–G 0.05</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEAKER 2: models, validation, metrics, main results ============ -->
+<section class="slide" data-speaker="2" data-notes="Each model tests one idea from the exploration. Baselines first: if a model cannot beat 'same as this week' or 'same as this season', it adds nothing. Then logistic regression on cases, on weather, and on both; lasso for the 57-feature model, because with few surges it overfits; trees for non-linear effects; and count models, Poisson and ridge on log counts, whose forecasts we turn into the probability of crossing each threshold.">
+  <div class="section-tag">5 · Models</div>
+  <h2>Each model tests one hypothesis</h2>
+  <div class="map">
+    <div class="sig">Waves persist week to week</div><div class="arr">→</div><div class="mod base">Persistence baseline <span>· "same as now"</span></div>
+    <div class="sig">Mid-year season</div><div class="arr">→</div><div class="mod base">Prior / seasonal baselines <span>· "same as this season"</span></div>
+    <div class="sig">Level + momentum (log slope)</div><div class="arr">→</div><div class="mod">Logistic · cases <span>· 15 case features</span></div>
+    <div class="sig">Weak weather signal?</div><div class="arr">→</div><div class="mod">Logistic · weather / full <span>· test the add-on</span></div>
+    <div class="sig">57 features, few surges</div><div class="arr">→</div><div class="mod">Lasso logistic <span>· L1 drops useless features</span></div>
+    <div class="sig">Non-linear interactions?</div><div class="arr">→</div><div class="mod">CART (depth 3) · random forest</div>
+    <div class="sig">Counts grow exponentially</div><div class="arr">→</div><div class="mod">Poisson GLM · ridge on log(1+y) <span>· count → P(cross)</span></div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="2" data-notes="Validation must respect time. At each week from 2016 we train only on the past, forecast t plus h, then move one week forward and refit. Rows whose label is not yet known at week t are purged. Random K-fold would let the model learn from the future and look better than it ever could in practice. Target weeks 2016 to 2021 are development; 2022 is reported separately as a final-period check. Uncertainty comes from a 26-week block bootstrap that keeps autocorrelation.">
+  <div class="section-tag">6 · Validation</div>
+  <h2>Validation that respects time</h2>
+  <div class="fig"><img src="img/rolling_origin.png" alt="Rolling origin"></div>
+  <div class="take">
+    <div class="pill"><b>Development</b>Target weeks 2016–2021</div>
+    <div class="pill amber"><b>Final-period check</b>2022, reported separately (seen in early exploration)</div>
+    <div class="pill green"><b>Uncertainty</b>95% CI · 26-week moving-block bootstrap</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="2" data-notes="Only about 14 percent of weeks are surges, so a model that always says 'no surge' is 86 percent accurate and useless. We therefore use precision and recall. The left panel shows one model: changing the threshold trades recall for precision. PR-AUC summarises all thresholds; a random guess scores the base rate. To choose one threshold we use costs: if a missed surge costs four times a false alarm, alarm when P is at least 0.2. We also check calibration with the Brier score.">
+  <div class="section-tag">7 · Metrics</div>
+  <h2>Rare events → precision, recall, PR-AUC</h2>
+  <div class="fig"><img src="img/threshold_pr_curve.png" alt="Thresholds and PR curve"></div>
+  <div class="take">
+    <div class="pill red"><b>Why not accuracy</b>"Never a surge" = 86 % accurate, 0 % recall</div>
+    <div class="formula" style="flex:1.2">miss : false alarm = 4 : 1 &nbsp;⇒&nbsp; alarm if <b>P ≥ 1/(1+4) = 0.2</b></div>
+    <div class="pill green"><b>Also</b>Brier + calibration · alarms/year</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="2" data-notes="Here is every model on every target. Numbers are PR-AUC; blue means better than persistence, red worse. For level surges A and S, persistence already scores 0.93 and 0.97 and nothing beats it clearly. Weather-only models are close to the base rate. The blue cells are growth and S-onset, where count models help. Note the number of positives under each column.">
+  <div class="section-tag">8 · Results</div>
+  <h2>All targets: who beats persistence?</h2>
+  <div class="fig"><img src="../visualize/figures/03_pr_auc_vs_persistence_all_targets.png" alt="PR-AUC heatmap"></div>
+  <div class="take">
+    <div class="pill"><b>Level surges A, S</b>Persistence 0.93 / 0.97 · models only tie</div>
+    <div class="pill red"><b>Weather only</b>0.34 / 0.16 ≈ base rate</div>
+    <div class="pill green"><b>Blue cells</b>Growth + S-onset · count models</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="2" data-notes="With 95 percent intervals at h equals 1. Red dashed is persistence, dotted is no skill. For A and S, intervals of the good models overlap persistence: no real gain. For growth, ridge on log counts reaches 0.26 against 0.17 for persistence, and it beats persistence in 98 percent of bootstrap draws. Adding weather to cases does not help. I will now hand over for decision use and the final checks.">
+  <div class="section-tag">8 · Results</div>
+  <h2>Next week (h = 1) with 95% intervals</h2>
+  <div class="fig"><img src="../visualize/figures/02_pr_auc_ci_h1.png" alt="PR-AUC with CI"></div>
+  <div class="take">
+    <div class="pill"><b>A, S</b>Intervals overlap persistence → no clear gain</div>
+    <div class="pill green"><b>Growth</b>Ridge 0.26 vs persistence 0.17 (better in 98% of draws)</div>
+    <div class="pill red"><b>Weather</b>Adds nothing beyond counts</div>
+  </div>
+</section>
+
+<!-- ============ SPEAKER 3: decision use, checks, extension, conclusion ============ -->
+<section class="slide" data-speaker="3" data-notes="For a decision maker, what matters is how many surges you catch for how many alarms per year. Each point is a cost ratio from 1 to 9. At the 4 to 1 ratio, about 9 to 12 alarms a year catch roughly 85 to 98 percent of A and S surge weeks, and the seasonal baseline is far below. For growth the curves are lower: more alarms buy limited recall.">
+  <div class="section-tag">9 · Decision use</div>
+  <h2>Alarms per year vs surges caught</h2>
+  <div class="fig"><img src="../visualize/figures/06_alarm_tradeoff_h1.png" alt="Alarm trade-off"></div>
+  <div class="take">
+    <div class="pill"><b>A, S at 4 : 1</b>~9–12 alarms/yr catch ~85–98 % of surge weeks</div>
+    <div class="pill amber"><b>Growth</b>Harder: more alarms, limited recall</div>
+    <div class="pill green"><b>Cost ratio</b>1 : 1 → 9 : 1 is a policy choice for NEA</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="3" data-notes="2022, reported separately. The ranking holds: persistence and the selected models are near 0.97 to 0.98 for A and S; for growth, ridge again beats persistence, 0.31 versus 0.14, but with only 8 positive weeks. Onset targets had only two positives in 2022, too few to compare. And 2022 was seen during early exploration, so this is a final-period check, not a pristine test.">
+  <div class="section-tag">10 · 2022 check</div>
+  <h2>2022 final-period check: ranking holds</h2>
+  <div class="fig"><img src="../visualize/figures/12_final_test_holdout_h1.png" alt="2022 check"></div>
+  <div class="take">
+    <div class="pill"><b>A, S</b>Persistence ≈ selected model (0.97–0.98)</div>
+    <div class="pill green"><b>Growth</b>Ridge 0.31 vs persistence 0.14 (8 positives)</div>
+    <div class="pill red"><b>Caveat</b>Onset: 2 positives · 2022 not pristine</div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="3" data-notes="A failure case. In July 2022 the Poisson model forecast about 1,400 cases and raised an onset alarm, but the wave had just peaked and only 918 cases came. The model extrapolated recent growth through the turning point. It also missed the January onset by a hair, P of 0.18 against the 0.2 threshold. That raised our follow-up question: can we tell when a wave turns?">
+  <div class="section-tag">11 · Failure case</div>
+  <h2>Failure case: alarm at the 2022 peak</h2>
+  <div class="two" style="grid-template-columns:1.5fr .8fr">
+    <div class="fig"><img src="../visualize/figures/11_model_best_surge_thronset_h1.png" alt="Failure case"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <div class="pill"><b>A-onset · h = 1 · Poisson</b>Forecast 1,383 · P = 0.52 → alarm</div>
+      <div class="pill red"><b>Observed</b>918 cases: the wave had peaked</div>
+      <div class="pill amber"><b>Why</b>Extrapolated growth through the turn</div>
+      <div class="pill"><b>Also</b>Missed Jan-2022 onset (P = 0.18 &lt; 0.20)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="3" data-notes="Follow-up, exploratory and added after the main results. Is there a level, say log of 7, where a wave stops? No: peaks range from 400 to almost 1,800 cases. So we asked: during a wave, will cases fall clearly h weeks later? We added SIR-inspired features: deceleration, cumulative cases, wave length. At four weeks the best model reaches 0.56, but the seasonal baseline already gets 0.45, and the probabilities rise mostly at or after the peak. The turn is hard to anticipate.">
+  <div class="section-tag">12 · Exploratory extension</div>
+  <h2>When does a wave turn?</h2>
+  <div class="two" style="grid-template-columns:.62fr 1.38fr">
+    <div style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <table class="mini">
+        <tr><th>Wave peak</th><th>cases</th><th>log</th></tr>
+        <tr><td>2020-02</td><td>400</td><td>6.0</td></tr>
+        <tr><td>2019-07</td><td>661</td><td>6.5</td></tr>
+        <tr><td>2022-05</td><td>1,563</td><td>7.4</td></tr>
+        <tr><td>2020-07</td><td>1,791</td><td>7.5</td></tr>
+      </table>
+      <div class="pill red"><b>No fixed ceiling</b>Peaks vary 4.5×</div>
+      <div class="pill"><b>Decline, h = 4</b>Best 0.56 · seasonal 0.45 · momentum 0.28</div>
+    </div>
+    <div class="fig"><img src="../pipeline/outputs/figures/peak_05_peak_aligned.png" alt="Peak-aligned decline probabilities"></div>
+  </div>
+  <p class="muted" style="font-size:17px;margin:8px 0 0">SIR-inspired features: deceleration, cumulative cases, wave length · probabilities rise mostly at or after the peak · post hoc</p>
+</section>
+
+<section class="slide" data-speaker="3" data-notes="Limitations. Few outbreaks and very few onset events mean wide intervals; the striking S-onset result rests on 5 events. We only have national counts and one weather station, with no serotype, immunity or spatial data. Reporting can change, COVID-19 years are unusual, and the 4 to 1 cost ratio is our assumption. So this is a research comparison, not an alert system: it would need prospective testing and human review.">
+  <div class="section-tag">13 · Limitations</div>
+  <h2>Limitations and responsible use</h2>
+  <div class="grid g2" style="flex:1">
+    <div class="card" style="border-color:var(--accent)"><div class="big" style="color:var(--accent)">5</div><h3>Few events</h3><p>S-onset: 5 positives → PR-AUC 0.89 but CI 0.70–1.00 and not repeated for A-onset</p></div>
+    <div class="card" style="border-color:var(--amber)"><div class="big" style="color:var(--amber)">1 station</div><h3>Missing drivers</h3><p>No serotype, immunity or spatial data · one weather station</p></div>
+    <div class="card"><div class="big">2022</div><h3>Data shifts</h3><p>Testing / reporting changes · COVID-19 years · MOH data end in 2022</p></div>
+    <div class="card" style="border-color:var(--green)"><div class="big" style="color:var(--green)">≠ alert</div><h3>Responsible use</h3><p>Research comparison only · needs prospective validation + human review before any alert</p></div>
+  </div>
+</section>
+
+<section class="slide" data-speaker="3" data-notes="To conclude. How you define a surge changes the task. Any warning model must first beat persistence. Count regression helps for growth and onset, but with few events. Weather adds nothing measurable beyond recent counts at one to four weeks. And the turn of a wave is hard to anticipate. Next step: a prospective test on post-2022 data with cluster-level and serotype information. Thank you, we are happy to take questions.">
+  <div class="section-tag">14 · Conclusion</div>
+  <h2>Takeaways</h2>
+  <div class="grid g2" style="gap:12px">
+    <div class="pill"><b>1</b>The surge definition changes the task</div>
+    <div class="pill red"><b>2</b>Beat persistence before claiming early warning</div>
+    <div class="pill green"><b>3</b>Count models help growth + onset (few events)</div>
+    <div class="pill amber"><b>4</b>Weather adds no skill beyond recent counts</div>
+    <div class="pill"><b>5</b>The turn of a wave is hard to anticipate</div>
+    <div class="pill green"><b>Next</b>Prospective test on post-2022 data + cluster/serotype data</div>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center"><div style="font-size:54px;font-weight:700;color:var(--accent)">Questions?</div></div>
+</section>
+
+<!-- ============ Appendix ============ -->
+<section class="slide" data-speaker="0" data-notes="Backup slide.">
+  <div class="section-tag">Appendix</div>
+  <h2>Reproducibility and contributions</h2>
+  <ul class="tight">
+    <li>Main run: <code>cd pipeline &amp;&amp; .venv/bin/python run.py all</code> (weekly refit, ~9 h; <code>run.py evaluate</code> re-scores saved forecasts)</li>
+    <li>Decline extension: <code>.venv/bin/python run.py peak</code> (~4 min)</li>
+    <li>Figures: <code>pipeline/.venv/bin/python visualize/make_visuals.py</code></li>
+    <li>Sources and provenance: <code>pipeline/data/raw/MANIFEST.json</code> · AI use: <code>AI_USE.md</code></li>
+    <li>Contributions: <span style="color:var(--accent)">[to be completed by the group]</span></li>
+  </ul>
+  <div class="fig"><img src="../pipeline/outputs/figures/peak_03_pr_auc.png" alt="Decline PR-AUC"></div>
+</section>
+
+</div></div>
+
+<div id="progress"></div>
+<div id="timer"></div>
+<div id="notes"></div>
+<div id="overview"><div class="thumbs" id="thumbs"></div></div>
+<div id="zoom"><img alt=""></div>
+
+<script>
+  // Edit names / colours here.
+  const SPEAKERS = {
+    1: {name: "Tran Duy Tai",        part: "Question & data",          color: "var(--s1)"},
+    2: {name: "Do Nhat Thanh",       part: "Methods & main results",   color: "var(--s2)"},
+    3: {name: "Nguyen Thi Quynh Thu", part: "Decision use & conclusion", color: "var(--s3)"},
+  };
+  const slides = [...document.querySelectorAll("section.slide")];
+  const deck = document.getElementById("deck");
+  let cur = 0, notesOn = false, t0 = null, timerId = null;
+
+  // title names
+  document.getElementById("names").innerHTML = Object.values(SPEAKERS)
+    .map(s => `<div style="border-color:${s.color}"><b>${s.name}</b><br><span class="muted" style="font-size:16px">${s.part}</span></div>`).join("");
+
+  // chips + page numbers
+  slides.forEach((s, i) => {
+    const sp = SPEAKERS[s.dataset.speaker];
+    if (sp && i > 0) s.insertAdjacentHTML("beforeend", `<div class="chip" style="background:${sp.color}">${sp.name}</div>`);
+    s.insertAdjacentHTML("beforeend", `<div class="pageno">${i + 1} / ${slides.length}</div>`);
+  });
+
+  function fit() {
+    const k = Math.min(innerWidth / 1280, innerHeight / 720) * 0.98;
+    deck.style.transform = `scale(${k})`;
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle("active", j === cur));
+    document.getElementById("progress").style.width = `${(cur + 1) / slides.length * 100}%`;
+    const s = slides[cur], sp = SPEAKERS[s.dataset.speaker];
+    document.getElementById("notes").innerHTML =
+      `<span class="who" style="color:${sp ? "#9cc3ff" : "#aaa"}">${sp ? sp.name : "Backup"}</span>${s.dataset.notes || ""}`;
+    history.replaceState(null, "", `#${cur + 1}`);
+  }
+  function tick() {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    document.getElementById("timer").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  // overview
+  document.getElementById("thumbs").innerHTML = slides.map((s, i) => {
+    const sp = SPEAKERS[s.dataset.speaker];
+    const title = (s.querySelector("h2,h1") || {}).textContent || "";
+    return `<div class="t" data-i="${i}" style="border-color:${sp ? sp.color : "#999"}"><b>${i + 1}.</b> ${title}<br><span class="muted">${sp ? sp.name : "Appendix"}</span></div>`;
+  }).join("");
+  document.getElementById("thumbs").addEventListener("click", e => {
+    const t = e.target.closest(".t"); if (!t) return;
+    document.getElementById("overview").style.display = "none"; show(+t.dataset.i);
+  });
+
+  // zoom
+  const zoom = document.getElementById("zoom");
+  deck.addEventListener("click", e => {
+    if (e.target.tagName === "IMG") { zoom.querySelector("img").src = e.target.src; zoom.style.display = "flex"; e.stopPropagation(); }
+  });
+  zoom.addEventListener("click", () => zoom.style.display = "none");
+
+  addEventListener("keydown", e => {
+    if (zoom.style.display === "flex" && e.key === "Escape") { zoom.style.display = "none"; return; }
+    const k = e.key;
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); show(cur + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); show(cur - 1); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "n" || k === "N") { notesOn = !notesOn; document.getElementById("notes").style.display = notesOn ? "block" : "none"; }
+    else if (k === "o" || k === "O") { const o = document.getElementById("overview"); o.style.display = o.style.display === "block" ? "none" : "block"; }
+    else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (k === "t" || k === "T") {
+      const el = document.getElementById("timer");
+      t0 = Date.now(); el.style.display = "block"; clearInterval(timerId); timerId = setInterval(tick, 1000); tick();
+    }
+    else if (k === "Escape") document.getElementById("overview").style.display = "none";
+  });
+  addEventListener("resize", fit);
+  fit();
+  show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
