@@ -16,11 +16,29 @@ clinical/public-health alert system.
 | `pipeline/config_brief.yaml` | Secondary analysis on the brief's MOH 2014-2018 case series |
 | `pipeline/data/processed/` | Committed analysis-ready weekly case and weather snapshots |
 | `docs/DATA.md` | Data sources, provenance, data dictionary, QA and limitations |
-| `report/` | LaTeX report source, references and figures |
+| `report/` | LaTeX report source (`main.tex`, `sections/`), references and `main.pdf` |
+| `slides/` | Presentation: `deck.html` (presented; figures copied into `slides/img/`) and the Beamer version `slides.tex` / `slides.pdf` with the same results |
 | `proposal/` | One-page proposal source and PDF |
 | `visualize/` | Summary plots and Vietnamese guide |
 | `AI_USE.md` | AI-use disclosure |
 | `potential_datasets/` | Dataset links and source notes |
+
+### Mapping to the required package (Project Rules, Section 6.2)
+
+The rules list R-style folder names and allow any software. This project uses Python; the
+required parts are here:
+
+| required | in this project |
+|---|---|
+| `README.md` | this file |
+| `data_raw/` or retrieval code | `pipeline/run.py fetch` (`pipeline/src/dengue/fetch.py`); sources, licences, retrieval dates and hashes in `pipeline/data/raw/MANIFEST.json`. Raw files are not committed. |
+| `data_processed/` | `pipeline/data/processed/` (`weekly.csv`, `weather_weekly.csv`) |
+| `R/` (reusable functions) | `pipeline/src/dengue/` |
+| `analysis/` (ordered scripts) | `pipeline/run.py` stages: `fetch`, `inspect`, `build`, `eda`, `features`, `model`, then `peak` |
+| `figures/` | `pipeline/outputs/figures/` (pipeline figures) and `visualize/figures/` (summary figures) |
+| `report/` | `report/main.tex`, `report/sections/`, `report/main.pdf` |
+| `slides/` | `slides/deck.html`, `slides/slides.tex`, `slides/slides.pdf` |
+| `AI_USE.md` | `AI_USE.md` |
 
 Course requirement PDFs and converted text under `Requirement/` are intentionally gitignored;
 they are instructor materials and must not be published in this public repository.

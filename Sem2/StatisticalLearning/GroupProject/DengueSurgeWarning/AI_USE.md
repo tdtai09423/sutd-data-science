@@ -9,6 +9,7 @@ The group remains responsible for every claim, number and line of code in this p
 |---|---|---|
 | AI coding assistant (Copilot SDK agent in VS Code; earlier sessions with Claude Code) | code for the data pipeline, debugging data-format problems, drafting documentation, LaTeX report and slides | Oct - Nov 2026 |
 | Claude Code (Claude Opus 5.5, desktop app) | exploratory decline extension (`peak.py`), its figures, report and slide text; rubric checklist | 24 Nov 2026 |
+| Claude Code (Claude Opus 5.5, desktop app) | HTML presentation deck (`slides/deck.html`), two explanatory figures in `slides/img/`, step-by-step tutoring on the methods, folder check against the rules | 4 Dec 2026 |
 
 ## What it was used for
 
@@ -29,7 +30,14 @@ The group remains responsible for every claim, number and line of code in this p
    The question came from the group after reviewing the July 2022 failure case; the analysis
    was added after the main results and is labelled post hoc / exploratory.
 4. **Figures** (`visualize/make_visuals.py`, `pipeline/src/dengue/eda.py`).
-5. **Writing support**:
+5. **Presentation deck** (`slides/deck.html`, 4 Dec 2026):
+   * layout, navigation, speaker notes and the split between the three presenters;
+   * two new explanatory figures drawn from the saved out-of-sample predictions:
+     `slides/img/rolling_origin.png` (validation design) and
+     `slides/img/threshold_pr_curve.png` (alarm thresholds and the precision-recall curve);
+   * all other figures are copies of the pipeline figures; every number on the slides was
+     checked against `pipeline/outputs/` and the report.
+6. **Writing support**:
    * first drafts of `docs/DATA.md`, the READMEs, report sections and slides;
    * conversion of the course PDFs to text so their requirements could be checked.
 
@@ -43,6 +51,10 @@ The group remains responsible for every claim, number and line of code in this p
 * "Can the model predict when the epidemic stalls? Implement and evaluate it, and explain
   every chart." (24 Nov 2026)
 * "Check the Requirement folder and give a checklist of which criteria are met." (24 Nov 2026)
+* "Guide me step by step from the problem to the model choice, and stop to ask me questions."
+  (4 Dec 2026)
+* "Our group has 3 people: how should we split the presentation? Make an HTML slide deck with
+  the relevant charts and models, without too much text." (4 Dec 2026)
 * Decisions put to the group by the assistant and answered by us:
   * use 2012-2022 as the main analysis, with the brief's 2014-2018 file as cross-check and
     secondary analysis;
@@ -52,6 +64,7 @@ The group remains responsible for every claim, number and line of code in this p
 
 * Most of the Python code in `pipeline/` and `visualize/`.
 * First drafts of the documentation, report text and slides.
+* The HTML deck (`slides/deck.html`) and the two figures in `slides/img/` named above.
 
 ## What was decided or written by the group
 
