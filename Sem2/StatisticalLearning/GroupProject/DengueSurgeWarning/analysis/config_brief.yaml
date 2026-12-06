@@ -1,12 +1,14 @@
-# Dengue surge warning - MAIN analysis: MOH weekly bulletin 2012-2022 + NEA/MSS Changi weather.
-# config_brief.yaml = secondary analysis on the brief's MOH 2014-2018 file (few surges in its test years).
+# Dengue surge warning - SECONDARY analysis on the brief's source: MOH weekly DF + DHF 2014-2018
+# + NEA/MSS Changi weather. Run with: python run.py all --config config_brief.yaml
+# Only 2017-2018 can be test years (thresholds need 1-2 years of history) and both were
+# low-transmission years, so few surges are available: read results as a feasibility check.
 # Edit values here between iterations instead of touching code.
 
 paths:
-  raw: data/raw
-  interim: data/interim
-  processed: data/processed
-  outputs: outputs
+  raw: data_raw
+  interim: data_processed/interim
+  processed: data_processed/brief
+  outputs: outputs_brief
 
 datagov:
   # Optional: put an API key in this env variable for higher rate limits.
@@ -46,8 +48,8 @@ weather:
     - relative_humidity_2m_mean
 
 build:
-  case_source: moh_weekly_bulletin        # MOH Weekly Infectious Disease Bulletin, DF + DHF, 2012-2022
-  crosscheck_source: moh_dengue_dhf_2014_2018  # brief's file; compared on overlapping weeks (revisions)
+  case_source: moh_dengue_dhf_2014_2018   # brief's file, DF + DHF 2014-2018
+  crosscheck_source: moh_weekly_bulletin  # compared on overlapping weeks (revisions)
   dengue_regex: "dengue"     # bulletin only: diseases matching this are summed into `cases`
   target_series: dengue_fever  # series used for targets/predictors (DHF kept separate)
 
@@ -74,23 +76,14 @@ targets:
     min_cases: 50
 
 model:
-  first_test_year: 2016        # rolling-origin by week: forecasts are evaluated from this year on
-  holdout_from: 2022           # target-week year reported separately from development
+  first_test_year: 2017        # rolling-origin by week: forecasts are evaluated from this year on
+  holdout_from: null           # too few weeks for a separate final test period
   refit_every: 1               # weeks between refits; forecasts are still made every week (1 = refit weekly, ~30 min)
   cost_ratio: 4                # cost(missed surge) / cost(false alarm) -> alarm if P >= 1/(1+ratio)
   cost_ratio_grid: [1, 2, 4, 9]
   bootstrap: 500               # moving-block bootstrap draws for CIs
-  delay_sensitivity: true
+  delay_sensitivity: false
   delay_sensitivity_targets: [surge_thr_h1, surge_seas_h1, surge_grow_h1]
   targets: null                # null = all; or a list to restrict
   models: null                 # null = all; baselines are always kept
   random_state: 42
-
-peak:                          # exploratory extension: will an ongoing wave turn down? (`run.py peak`)
-  in_wave_min_cases: 100       # week t is "in a wave" if y[t] > 52-week mean (thr_mu) and y[t] >= this
-  decline: {1: 0.10, 2: 0.15, 4: 0.20}   # decl_h: y[t+h] <= (1 - q[h]) * y[t]
-  wave_min_weeks: 8            # waves used for the peak-timing check
-  wave_min_peak: 300
-  alarm_prob: 0.5              # "turn expected" signal used in the peak-timing check
-  bootstrap: 500
-  block: 13                    # in-wave test rows are fewer, so shorter blocks

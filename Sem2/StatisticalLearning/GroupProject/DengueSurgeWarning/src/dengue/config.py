@@ -5,7 +5,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config(path=None):
-    path = Path(path) if path else ROOT / "config.yaml"
+    path = Path(path) if path else ROOT / "analysis" / "config.yaml"
+    if not path.exists() and (ROOT / "analysis" / path).exists():
+        path = ROOT / "analysis" / path
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     for k, v in cfg["paths"].items():

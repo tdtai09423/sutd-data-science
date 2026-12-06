@@ -3,11 +3,11 @@
 Tạo hình sau khi pipeline chính chạy xong:
 
 ```bash
-pipeline/.venv/bin/python visualize/make_visuals.py
+.venv/bin/python analysis/make_visuals.py
 ```
 
-Script đọc kết quả từ `pipeline/outputs/` và `pipeline/data/processed/`, sau đó ghi hình vào
-`visualize/figures/` và bảng số liệu chính vào `visualize/key_results.csv`. Hình so sánh mô hình
+Script đọc kết quả từ `outputs/` và `data_processed/`, sau đó ghi hình vào
+`figures/` và bảng số liệu chính vào `outputs/tables/key_results.csv`. Hình so sánh mô hình
 chỉ dùng giai đoạn development (2016-2021). Hình holdout 2022 được tách riêng; không dùng kết
 quả holdout để chọn mô hình.
 
@@ -66,8 +66,8 @@ Diễn giải kết quả, số liệu CI, giới hạn và cảnh báo về vi�
 ## Mở rộng thăm dò: dịch khi nào khựng lại? (`run.py peak`)
 
 ```bash
-cd pipeline && .venv/bin/python run.py peak            # ~4 phút, refit mỗi tuần
-.venv/bin/python run.py peak-evaluate                   # chỉ chấm lại + vẽ lại từ dự báo đã lưu
+.venv/bin/python analysis/run.py peak            # ~4 phút, refit mỗi tuần
+.venv/bin/python analysis/run.py peak-evaluate                   # chỉ chấm lại + vẽ lại từ dự báo đã lưu
 ```
 
 Câu hỏi: tuần t đang ở trong một đợt dịch (y[t] > trung bình 52 tuần và y[t] ≥ 100), sau h tuần
@@ -77,7 +77,7 @@ dịch (proxy cạn người cảm nhiễm), độ dài đợt dịch, khoảng 
 giống phân tích chính (rolling origin từ 2016, purge theo h, 2022 báo cáo riêng). Đây là phân tích
 thăm dò, được thêm sau khi đã xem kết quả chính, chỉ có 4 đợt dịch lớn trong giai đoạn kiểm định.
 
-| File (`pipeline/outputs/figures/`) | Ý nghĩa | Suy ra |
+| File (`outputs/figures/`) | Ý nghĩa | Suy ra |
 |---|---|---|
 | `peak_01_phase_portrait.png` | Quỹ đạo (mức log, tốc độ tăng 4 tuần) của từng đợt; chấm = tuần đỉnh | Đỉnh nằm ở log(1+ca) từ 6.0 đến 7.5: không có "trần" cố định như 7 |
 | `peak_02_target_definition.png` | Tuần trong đợt dịch (tô cam) và tuần có giảm ≥15% sau 2 tuần (đỏ) | Nhãn giảm tập trung sau đỉnh; trước đỉnh chỉ có vài lần giảm do nhiễu |

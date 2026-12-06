@@ -5,8 +5,8 @@ stored.** The case data are weekly national counts and the weather data are stat
 measurements. The NEA dengue-cluster snapshot is fetched for context only and is not used in
 any model. It contains locality polygons and cluster case counts, never individual records.
 
-Retrieval is fully scripted with `pipeline/run.py fetch`. Every download is logged in
-[`pipeline/data/raw/MANIFEST.json`](../pipeline/data/raw/MANIFEST.json) with:
+Retrieval is fully scripted with `analysis/run.py fetch`. Every download is logged in
+[`data_raw/MANIFEST.json`](../data_raw/MANIFEST.json) with:
 
 * retrieval time;
 * URL or API query and its parameters;
@@ -16,8 +16,8 @@ Retrieval is fully scripted with `pipeline/run.py fetch`. Every download is logg
 
 Raw files are not committed. The analysis-ready weekly snapshots are committed:
 
-* `pipeline/data/processed/weekly.csv` and `weather_weekly.csv` (main analysis);
-* `pipeline/data/processed_brief/` (2014-2018 analysis).
+* `data_processed/weekly.csv` and `weather_weekly.csv` (main analysis);
+* `data_processed/brief/` (2014-2018 analysis).
 
 ## 1. Sources
 
@@ -57,7 +57,7 @@ is checked against NEA's monthly Changi series.
 
 ## 3. Data dictionary
 
-### `data/processed/weekly.csv` (one row per epi week)
+### `data_processed/weekly.csv` (one row per epi week)
 
 | column | unit | definition |
 |---|---|---|
@@ -74,7 +74,7 @@ is checked against NEA's monthly Changi series.
 `weather_weekly.csv` holds the same weather columns starting from 2011-06. This gives up to
 12 weeks of weather lags for the first case week.
 
-### `data/processed/model_table.csv` (derived, recreated by `run.py features`)
+### `data_processed/model_table.csv` (derived, recreated by `run.py features`)
 
 All predictors are known at the end of week *t*. `y` is weekly DF.
 

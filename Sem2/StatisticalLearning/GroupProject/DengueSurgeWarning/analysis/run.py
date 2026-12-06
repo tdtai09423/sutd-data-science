@@ -1,11 +1,11 @@
-"""Entry point.  python run.py <stage> [--force]
+"""Entry point, run from the project root:  python analysis/run.py <stage> [--force]
 
 Stages (run in order the first time):
-  fetch     download raw data            -> data/raw/,       outputs/fetch_summary.md
+  fetch     download raw data            -> data_raw/,        outputs/fetch_summary.md
   inspect   describe raw files            -> outputs/inspect_summary.md
-  build     weekly cases + weather table  -> data/processed/weekly.csv
+  build     weekly cases + weather table  -> data_processed/weekly.csv
   eda       plots, lagged correlations    -> outputs/figures/eda_*.png, outputs/eda_summary.md
-  features  predictors + surge targets    -> data/processed/model_table.csv
+  features  predictors + surge targets    -> data_processed/model_table.csv
   model     CV model comparison           -> outputs/tables/*.csv, outputs/model_summary.md
   all       everything above
   evaluate  re-score saved out-of-sample predictions (no refits) -> same outputs as `model`
@@ -16,7 +16,7 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from dengue import build, eda, features, fetch, inspect_data, modeling, peak  # noqa: E402
 from dengue.config import load_config  # noqa: E402

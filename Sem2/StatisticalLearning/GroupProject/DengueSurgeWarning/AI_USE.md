@@ -13,7 +13,7 @@ The group remains responsible for every claim, number and line of code in this p
 
 ## What it was used for
 
-1. **Data retrieval and cleaning code** (`pipeline/src/dengue/fetch.py`, `build.py`):
+1. **Data retrieval and cleaning code** (`src/dengue/fetch.py`, `build.py`):
    * data.gov.sg API and MSS download code;
    * the provenance manifest;
    * parsing of the MOH epi-week calendar;
@@ -23,20 +23,20 @@ The group remains responsible for every claim, number and line of code in this p
    * moving-block bootstrap;
    * conversion of count-model forecasts into surge probabilities;
    * the split between the development period and the final test period.
-3. **Exploratory decline extension** (`pipeline/src/dengue/peak.py`, `run.py peak`, 24 Nov 2026):
+3. **Exploratory decline extension** (`src/dengue/peak.py`, `run.py peak`, 24 Nov 2026):
    * decline target for in-wave weeks and SIR-motivated predictors;
    * the same rolling-origin evaluation, bootstrap and figures `peak_*.png`;
    * the corresponding paragraphs in the report (Sections 3-6, Appendix) and two slides.
    The question came from the group after reviewing the July 2022 failure case; the analysis
    was added after the main results and is labelled post hoc / exploratory.
-4. **Figures** (`visualize/make_visuals.py`, `pipeline/src/dengue/eda.py`).
+4. **Figures** (`analysis/make_visuals.py`, `src/dengue/eda.py`).
 5. **Presentation deck** (`slides/deck.html`, 4 Dec 2026):
    * layout, navigation, speaker notes and the split between the three presenters;
    * two new explanatory figures drawn from the saved out-of-sample predictions:
      `slides/img/rolling_origin.png` (validation design) and
      `slides/img/threshold_pr_curve.png` (alarm thresholds and the precision-recall curve);
    * all other figures are copies of the pipeline figures; every number on the slides was
-     checked against `pipeline/outputs/` and the report.
+     checked against `outputs/` and the report.
 6. **Writing support**:
    * first drafts of `docs/DATA.md`, the READMEs, report sections and slides;
    * conversion of the course PDFs to text so their requirements could be checked.
@@ -62,7 +62,7 @@ The group remains responsible for every claim, number and line of code in this p
 
 ## What was AI-generated
 
-* Most of the Python code in `pipeline/` and `visualize/`.
+* Most of the Python code in `src/` and `analysis/`.
 * First drafts of the documentation, report text and slides.
 * The HTML deck (`slides/deck.html`) and the two figures in `slides/img/` named above.
 
@@ -80,7 +80,7 @@ The group remains responsible for every claim, number and line of code in this p
     difference 8 cases).
   * Weather was cross-checked between MSS, Open-Meteo and NEA monthly humidity.
   * Duplicate, missing-week and range checks were run.
-  * All checks are in `pipeline/outputs/build_summary.md`.
+  * All checks are in `outputs/build_summary.md`.
 * **Leakage**:
   * Every predictor is lagged to week *t*.
   * Training rows whose label lies after the forecast origin are purged.
@@ -91,7 +91,7 @@ The group remains responsible for every claim, number and line of code in this p
     later forecasts after those outcomes become observable.
 * **Results**:
   * Every number in the report is read from files written by the pipeline
-    (`pipeline/outputs/*.md`, `outputs/tables/*.csv`).
+    (`outputs/*.md`, `outputs/tables/*.csv`).
   * Re-running `python run.py all` reproduces them, with fixed random seeds.
 * **Citations**: each reference was checked against the publisher page or DOI. The AI tool was
   not trusted to supply references.

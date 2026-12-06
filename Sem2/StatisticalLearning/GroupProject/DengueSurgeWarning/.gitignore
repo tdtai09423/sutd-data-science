@@ -1,16 +1,21 @@
-pipeline/.venv/
-pipeline/data/raw/*
-pipeline/data/interim/*
-pipeline/data/processed/*
-pipeline/data/processed_brief/*
-!pipeline/data/**/.gitkeep
-# provenance record + analysis-ready snapshot (public data, redistribution allowed)
-!pipeline/data/raw/MANIFEST.json
-!pipeline/data/processed*/weekly.csv
-!pipeline/data/processed*/weather_weekly.csv
+.venv/
+# raw downloads are not redistributed; the provenance record is kept
+data_raw/*
+!data_raw/.gitkeep
+!data_raw/MANIFEST.json
+# derived tables are recreated by the pipeline; the analysis-ready weekly snapshots are kept
+data_processed/**/*
+!data_processed/brief/
+!data_processed/interim/
+!data_processed/**/.gitkeep
+!data_processed/weekly.csv
+!data_processed/weather_weekly.csv
+!data_processed/brief/weekly.csv
+!data_processed/brief/weather_weekly.csv
 # course documents (instructor's PDFs) and their converted Markdown stay local
 Requirement/
 __pycache__/
+.DS_Store
 *.aux
 *.log
 *.out

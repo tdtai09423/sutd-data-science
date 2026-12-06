@@ -111,7 +111,7 @@ def _entry(path, raw, **kw):
 
 def run(cfg, force=False):
     """Download every source and record provenance (URL, query parameters, retrieval time,
-    size, sha256, publisher metadata) in data/raw/MANIFEST.json - the frozen-snapshot record."""
+    size, sha256, publisher metadata) in data_raw/MANIFEST.json - the frozen-snapshot record."""
     raw = cfg["paths"]["raw"]
     env = cfg["datagov"].get("api_key_env")
     mpath = raw / "MANIFEST.json"

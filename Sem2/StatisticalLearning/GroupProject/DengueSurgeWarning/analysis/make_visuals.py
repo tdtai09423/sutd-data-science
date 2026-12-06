@@ -1,7 +1,7 @@
-"""Build the summary figures in visualize/ from pipeline outputs.
+"""Build the summary figures in figures/ from the pipeline outputs.
 
-Run after `python run.py all`:
-    pipeline/.venv/bin/python visualize/make_visuals.py
+Run from the project root after `python analysis/run.py all`:
+    .venv/bin/python analysis/make_visuals.py
 """
 import shutil
 import sys
@@ -15,14 +15,13 @@ import pandas as pd
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-PIPE = ROOT / "pipeline"
-TAB = PIPE / "outputs/tables"
-OUT = Path(__file__).resolve().parent
-FIG = OUT / "figures"
+
+TAB = ROOT / "outputs/tables"
+FIG = ROOT / "figures"
 shutil.rmtree(FIG, ignore_errors=True)
 FIG.mkdir()
 
-cfg = yaml.safe_load(open(PIPE / "config.yaml"))
+cfg = yaml.safe_load(open(ROOT / "analysis" / "config.yaml"))
 H = cfg["targets"]["horizons"]
 K = cfg["targets"]["threshold"]["k"]
 Q = cfg["targets"]["seasonal"]["q"]
@@ -38,18 +37,18 @@ pooled = pooled_all[pooled_all.period == "development"].copy()
 holdout = pooled_all[pooled_all.period == "holdout"].copy()
 by_year = pd.read_csv(TAB / "model_cv_by_year.csv")
 imp = pd.read_csv(TAB / "feature_importance.csv")
-sys.path.insert(0, str(PIPE / "src"))
+sys.path.insert(0, str(ROOT / "src"))
 from dengue.modeling import metrics  # noqa: E402
 
 # cost trade-off recomputed on the development period only (the holdout is not used for choices)
-oof = pd.read_csv(PIPE / "data/processed/oof_predictions.csv", parse_dates=["week_start"])
+oof = pd.read_csv(ROOT / "data_processed/oof_predictions.csv", parse_dates=["week_start"])
 if "period" in oof:
     oof = oof[oof.period == "development"]
 cost = pd.DataFrame([{"target": t, "model": m, "cost_ratio": r,
                       **metrics(g.y.values, g.prob.values, 1 / (1 + r))}
                      for (t, m), g in oof.groupby(["target", "model"])
                      for r in cfg["model"]["cost_ratio_grid"]])
-mt = pd.read_csv(PIPE / "data/processed/model_table.csv", parse_dates=["week_start"])
+mt = pd.read_csv(ROOT / "data_processed/model_table.csv", parse_dates=["week_start"])
 sens_path = TAB / "delay_sensitivity.csv"
 
 BASE = ["thr", "seas", "grow"]
@@ -181,7 +180,7 @@ plt.close(fig)
 
 
 # 5. calibration (from pipeline) --------------------------------------------
-shutil.copy(PIPE / "outputs/figures/model_calibration.png", FIG / "05_calibration_h1.png")
+shutil.copy(ROOT / "outputs/figures/model_calibration.png", FIG / "05_calibration_h1.png")
 
 
 # 6. operational trade-off: recall vs alarms per year -----------------------
@@ -286,8 +285,8 @@ if len(holdout):
 for src, dst in [("eda_seasonality.png", "10a_eda_seasonality.png"),
                  ("eda_lagged_corr.png", "10b_eda_weather_lag_corr.png"),
                  ("eda_cases_vs_weather.png", "10c_eda_cases_vs_weather.png")]:
-    shutil.copy(PIPE / "outputs/figures" / src, FIG / dst)
-for f in sorted((PIPE / "outputs/figures").glob("model_best_*_h1.png")):
+    shutil.copy(ROOT / "outputs/figures" / src, FIG / dst)
+for f in sorted((ROOT / "outputs/figures").glob("model_best_*_h1.png")):
     shutil.copy(f, FIG / f"11_{f.name}")
 
 # key numbers ---------------------------------------------------------------
@@ -313,5 +312,5 @@ for t in targets:
                              "holdout_best_recall": ho.loc[best.model, "recall"],
                              "holdout_best_precision": ho.loc[best.model, "precision"]})
 key = pd.DataFrame(rows).round(3)
-key.to_csv(OUT / "key_results.csv", index=False)
+key.to_csv(TAB / "key_results.csv", index=False)
 print(key.to_string(index=False))

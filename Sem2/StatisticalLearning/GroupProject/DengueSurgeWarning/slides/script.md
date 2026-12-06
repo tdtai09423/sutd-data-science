@@ -2,11 +2,11 @@
 
 Deck: `slides/deck.html` (19 slides). Target length about 14 minutes, then 5-7 minutes of
 questions. Each slide has the English text to say, then a Vietnamese version for understanding
-and rehearsal. Numbers match the report and `pipeline/outputs/`.
+and rehearsal. Numbers match the report and `outputs/`.
 
 Bộ slide: `slides/deck.html` (19 slide). Thời lượng mục tiêu khoảng 14 phút, sau đó 5–7 phút hỏi
 đáp. Mỗi slide có phần tiếng Anh để nói, kèm bản tiếng Việt để hiểu và tập. Các con số khớp với
-report và `pipeline/outputs/`.
+report và `outputs/`.
 
 | Part | Presenter | Slides | Time |
 |---|---|---|---|
@@ -320,11 +320,11 @@ liệu ổ dịch và chủng virus. Cảm ơn mọi người, nhóm sẵn sàng
 ## Slide 19 · Backup (only if asked / chỉ dùng khi được hỏi)
 
 **EN.** If asked how to reproduce the work: the whole pipeline runs with
-`cd pipeline && .venv/bin/python run.py all`. The weekly refit takes about nine hours, and
+`.venv/bin/python analysis/run.py all`. The weekly refit takes about nine hours, and
 `run.py evaluate` re-scores the saved forecasts in minutes. Data sources, licences and retrieval
 dates are in `MANIFEST.json`, and our AI use is documented in `AI_USE.md`.
 
 **VI.** Nếu được hỏi cách chạy lại: toàn bộ pipeline chạy bằng
-`cd pipeline && .venv/bin/python run.py all`. Huấn luyện lại hằng tuần mất khoảng 9 giờ, còn
+`.venv/bin/python analysis/run.py all`. Huấn luyện lại hằng tuần mất khoảng 9 giờ, còn
 `run.py evaluate` chấm lại các dự báo đã lưu trong vài phút. Nguồn dữ liệu, giấy phép và ngày tải
 nằm trong `MANIFEST.json`, việc dùng AI được ghi trong `AI_USE.md`.

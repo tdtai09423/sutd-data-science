@@ -246,7 +246,7 @@ def _target_week(oof):
 
 def run(cfg, reuse_oof=False):
     """reuse_oof=True (stage `evaluate`): skip the slow rolling-origin refits and recompute every
-    table, figure and summary from the saved data/processed/oof_predictions.csv."""
+    table, figure and summary from the saved data_processed/oof_predictions.csv."""
     proc, out = cfg["paths"]["processed"], cfg["paths"]["outputs"]
     tab, fig = out / "tables", out / "figures"
     mc = cfg["model"]

@@ -16,13 +16,13 @@ retrospective predictive study, not causal inference or a live alert.
 
 ## Current analysis design
 
-The primary configuration is `pipeline/config.yaml`:
+The primary configuration is `analysis/config.yaml`:
 
 - Cases: MOH Weekly Infectious Disease Bulletin, data.gov.sg dataset
   `d_ca168b2cb763640d72c4600a68f9909e`, 2012-2022. Dengue fever (DF) is the target series;
   dengue haemorrhagic fever (DHF) is retained separately because it is rare.
 - Cross-check / secondary analysis: MOH DF/DHF 2014-2018,
-  `d_ac1eecf0886ff0bceefbc51556247015`, also in `pipeline/config_brief.yaml`.
+  `d_ac1eecf0886ff0bceefbc51556247015`, also in `analysis/config_brief.yaml`.
 - Weather: NEA/MSS daily Changi station S24 rainfall and temperature (2011-06 to 2022-12);
   Open-Meteo humidity, checked against NEA monthly Changi humidity.
 - MOH epi weeks use MMWR Sunday-Saturday numbering and are keyed by the following Monday to
@@ -72,10 +72,10 @@ The primary configuration is `pipeline/config.yaml`:
 
 ## Reproducibility
 
-Run the main pipeline with `cd pipeline && .venv/bin/python run.py all`; the brief-source run is
-`.venv/bin/python run.py all --config config_brief.yaml`. Raw downloads are ignored; provenance
-is in `pipeline/data/raw/MANIFEST.json`. The processed weekly files are committed. Regenerate
-summary figures with `pipeline/.venv/bin/python visualize/make_visuals.py`.
+Run the main pipeline with `.venv/bin/python analysis/run.py all`; the brief-source run is
+`.venv/bin/python analysis/run.py all --config config_brief.yaml`. Raw downloads are ignored; provenance
+is in `data_raw/MANIFEST.json`. The processed weekly files are committed. Regenerate
+summary figures with `.venv/bin/python analysis/make_visuals.py`.
 
 The git root is the master's folder. Stage only `Sem2/StatisticalLearning/GroupProject/DengueSurgeWarning/`
 unless asked otherwise. The user authors commits; do not add co-author attribution lines.
