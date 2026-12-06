@@ -45,7 +45,9 @@ they are instructor materials and must not be published in this public repositor
 
 ## Reproduce the analysis
 
-Requires Python 3.9+ and the packages in `pipeline/requirements.txt`.
+Requires Python 3.9+ and the packages in `pipeline/requirements.txt`. The exact versions used
+for the final run (Python 3.9.6) are pinned in `pipeline/requirements-lock.txt`; install that
+file instead to match the reported results.
 
 ```bash
 cd pipeline

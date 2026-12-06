@@ -13,7 +13,10 @@ means, seasonal terms, and rainfall, rain days, temperature and humidity lagged 
 0--12 weeks. We compare prior, seasonal-rate and persistence baselines with logistic
 regression on cases, weather or both; L1-regularised logistic regression with forward
 time-series tuning; a depth-3 CART; random forest; Poisson regression; and ridge
-regression on log counts. Count forecasts are converted to probabilities of exceeding
+regression on log counts. Logistic regression gives transparent probabilities; the lasso
+selects among many correlated weather lags; CART and the random forest allow non-linear effects
+and interactions; the two count models predict $y_{t+h}$ directly, so one fit serves
+every surge definition. Count forecasts are converted to probabilities of exceeding
 the target using a log-normal predictive distribution based on training residuals.
 Model comparisons use PR-AUC and Brier score; alarms at probability $0.20$ illustrate
 a missed-surge:false-alarm cost ratio of 4:1, not a clinically validated threshold.
