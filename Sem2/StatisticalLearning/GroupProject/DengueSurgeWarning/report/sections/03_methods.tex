@@ -30,7 +30,7 @@ count-model errors are also reported as MAE/RMSE in cases per week. Uncertainty 
 sensitivity re-runs the primary one-week targets with counts from week $t$ unavailable.
 
 \textbf{Exploratory extension: when does a wave turn?} All targets above ask whether counts
-will rise. As a complementary, post hoc analysis we ask whether an ongoing wave will turn down.
+will rise. In a post hoc analysis we also ask whether an ongoing wave will turn down.
 A week is \emph{in a wave} if $y_t$ exceeds its 52-week mean and $y_t\ge100$; the decline target
 is $y_{t+h}\le(1-q_h)\,y_t$ with $q_h=0.10,0.15,0.20$ for $h=1,2,4$, scored on in-wave weeks
 only. Motivated by SIR dynamics, where a wave peaks once the effective reproduction number
