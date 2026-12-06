@@ -8,8 +8,8 @@ retrospective predictive study, not causal inference or a live alert.
 
 - User chats are in Vietnamese; reply in Vietnamese.
 - Proposal, report and slides are in English and LaTeX.
-- Follow `README.md`, `docs/DATA.md` and the rubric-derived requirements in the ignored
-  `Requirement/` folder.
+- Follow `README.md`, `docs/DATA.md` and the rubric-derived requirements in
+  `../Requirement/` (outside this folder, not committed).
 - The final report is limited to 6 A4 pages of main text (11-12 pt), excluding references and a
   concise appendix. Required topics include question/relevance, curation, methods/validation,
   results, discussion/ethics, reproducibility/contributions, references and AI disclosure.

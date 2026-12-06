@@ -17,7 +17,6 @@ causal inference or a live alert.
 | `report/` | LaTeX source and `main.pdf` |
 | `slides/` | `deck.html` / `deck.pdf` (presented), Beamer `slides.tex` / `slides.pdf`, `script.md` |
 | `docs/` | `DATA.md` (data dictionary, QA, limitations) and notes |
-| `proposal/` | One-page proposal |
 | `AI_USE.md` | AI-use disclosure |
 
 ## Reproduce

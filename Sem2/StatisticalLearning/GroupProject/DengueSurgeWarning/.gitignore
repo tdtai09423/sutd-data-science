@@ -12,8 +12,6 @@ data_processed/**/*
 !data_processed/weather_weekly.csv
 !data_processed/brief/weekly.csv
 !data_processed/brief/weather_weekly.csv
-# course documents (instructor's PDFs) and their converted Markdown stay local
-Requirement/
 __pycache__/
 .DS_Store
 *.aux
