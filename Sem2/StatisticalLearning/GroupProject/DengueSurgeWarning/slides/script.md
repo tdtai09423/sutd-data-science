@@ -11,7 +11,7 @@ report và `analysis/outputs/`.
 | Part | Presenter | Slides | Time |
 |---|---|---|---|
 | 1. Question and data | Nguyen Thi Quynh Thu | 1–7 | ~4:30 |
-| 2. Methods and main results | Tran Duy Tai | 8–12 | ~5:40 |
+| 2. Methods and main results | Tran Duy Tai | 8–12 | ~6:00 |
 | 3. Decision use and conclusions | Do Nhat Thanh | 13–18 | ~5:00 |
 
 ---
@@ -119,7 +119,7 @@ dựng và kiểm định mô hình.
 
 ---
 
-## Part 2 — Tran Duy Tai (slides 8–12, ~5:40)
+## Part 2 — Tran Duy Tai (slides 8–12, ~6:00)
 
 ### Slide 8 · Models (1:20)
 
@@ -284,21 +284,70 @@ bắt đầu. **Khoảng tin cậy.** Với tăng trưởng 1 tuần, khoảng t
 persistence là 0,00 đến 0,20, tức lợi ích chỉ vừa trên 0. Với S-onset là 0,29 đến 0,70, rõ ràng
 dương, nhưng chỉ dựa trên 5 sự kiện.
 
-### Slide 12 · Next week with intervals (1:00)
+### Slide 12 · Next week with intervals (1:20)
 
-**EN.** Here is next week, with 95 percent intervals. The red dashed line is persistence, and the
-dotted line is no skill. For A and S, the intervals of the good models overlap persistence, so
-there is no clear gain. For growth, ridge on log counts reaches 0.26 against 0.17 for persistence,
-and it is ahead in 98 percent of the bootstrap draws. That is a small but real improvement. And
-adding weather to the case features does not help. Thanh will now explain what this means for
-someone who has to act on the alarms.
+**EN.** The heatmap gave single numbers; this slide adds their uncertainty. We zoom in on one
+week ahead, our primary horizon and the one where the models are strongest. Each panel is one
+surge definition and each row is a model. The dot is PR-AUC, and the grey bar is its 95 percent
+block-bootstrap interval. The red dashed line is persistence, and the dotted line is the base
+rate, which means no skill.
 
-**VI.** Đây là dự báo tuần tới, kèm khoảng tin cậy 95%. Đường đỏ gạch là persistence, đường chấm
-là mức không có kỹ năng. Với A và S, khoảng tin cậy của các mô hình tốt chồng lên persistence, nên
-không có lợi ích rõ ràng. Với tăng trưởng, ridge trên log số ca đạt 0,26 so với 0,17 của
-persistence, và hơn trong 98% số lần bootstrap. Đó là cải thiện nhỏ nhưng thật. Còn thêm thời tiết
-vào đặc trưng số ca thì không giúp gì. Giờ Thành sẽ giải thích ý nghĩa của kết quả này cho người
-phải hành động dựa trên báo động.
+Three things to read. In the first two panels, A and S, every good model sits on the red line
+and their intervals overlap it, so nothing clearly beats persistence. Weather alone is far to the
+left, close to no skill. In the third panel, growth, all the dots move left: this is a much
+harder question. Several models sit right of the red line, but ridge on log counts is furthest,
+at 0.26 against 0.17, and it is ahead in 98 percent of the bootstrap draws. It is the only model
+whose gain over persistence does not drop below zero. That is a small but real gain. Finally, adding weather to the case features moves no dot to the right. Thanh will now
+explain what this means for someone who has to act on the alarms.
+
+**VI.** Bảng nhiệt chỉ cho một con số; slide này thêm độ bất định của con số đó. Nhóm phóng to
+dự báo một tuần, là tầm dự báo chính và là nơi mô hình mạnh nhất. Mỗi ô là một định nghĩa surge,
+mỗi hàng là một mô hình. Chấm tròn là PR-AUC, thanh xám là khoảng tin cậy 95% từ block bootstrap.
+Đường đỏ gạch là persistence, đường chấm là tỉ lệ nền, tức không có kỹ năng.
+
+Có ba điều cần đọc. Ở hai ô đầu, A và S, mọi mô hình tốt đều nằm sát đường đỏ và khoảng tin cậy
+chồng lên nó, nên không mô hình nào thắng persistence rõ ràng. Mô hình chỉ dùng thời tiết nằm tít
+bên trái, gần mức không có kỹ năng. Ở ô thứ ba, tăng trưởng, mọi chấm dịch sang trái: đây là câu
+hỏi khó hơn nhiều. Vài mô hình nằm bên phải đường đỏ, nhưng ridge trên log số ca xa nhất, 0,26 so
+với 0,17, và hơn persistence trong 98% số lần bootstrap. Đây là mô hình duy nhất có lợi ích so với
+persistence không xuống dưới 0. Đó là cải thiện nhỏ nhưng có thật. Cuối
+cùng, thêm thời tiết vào đặc trưng số ca không đẩy chấm nào sang phải. Giờ Thành sẽ giải thích ý
+nghĩa của kết quả này cho người phải hành động dựa trên báo động.
+
+**Conclusion from this chart / Kết luận từ biểu đồ.** EN: For next week, recent counts are enough
+to flag level surges; the only clear gain from a model is ridge on growth, and it is small;
+weather adds nothing. VI: Với tuần tới, số ca gần đây là đủ để báo surge theo mức; lợi ích rõ
+ràng duy nhất từ mô hình là ridge ở mục tiêu tăng trưởng, và nó nhỏ; thời tiết không thêm gì.
+
+#### Slide 12 · If asked / Nếu được hỏi
+
+**EN — Why h = 1 and not h = 4?** "We show one week ahead because it is our primary horizon and
+where the models are strongest: if a model cannot beat persistence at one week, it is unlikely to
+at four. The heatmap on the previous slide already covers two and four weeks. At four weeks the
+picture is the same but with wider intervals. For growth, ridge scores 0.25 against 0.16, but
+the interval of the difference is −0.03 to 0.32, so it is no longer clearly above zero."
+
+**VI — Vì sao h = 1 mà không phải h = 4?** "Nhóm trình bày một tuần vì đây là tầm dự báo chính
+và là nơi mô hình mạnh nhất: nếu mô hình không thắng persistence ở một tuần thì khó thắng ở bốn
+tuần. Bảng nhiệt ở slide trước đã có cả hai và bốn tuần. Ở bốn tuần, bức tranh giống vậy nhưng
+khoảng tin cậy rộng hơn. Với tăng trưởng, ridge đạt 0,25 so với 0,16, nhưng khoảng tin cậy của
+hiệu là −0,03 đến 0,32, nên không còn chắc chắn trên 0."
+
+**EN — Why are the S intervals so wide?** "S surges come in a few long waves, so resampling
+26-week blocks sometimes keeps or drops a whole wave. With about 44 positive weeks in a handful
+of waves, the score can swing widely."
+
+**VI — Vì sao khoảng tin cậy của S rộng vậy?** "Surge S đến theo vài đợt dài, nên khi lấy mẫu lại
+từng khối 26 tuần, có lúc giữ cả một đợt, có lúc mất cả đợt. Khoảng 44 tuần dương tính nằm gọn
+trong vài đợt dịch, nên điểm số dao động mạnh."
+
+**EN — What does "ahead in 98% of draws" mean?** "In 98 of every 100 bootstrap resamples, ridge
+scored higher than persistence. The interval of the difference is 0.00 to 0.20, so the gain is
+positive but its lower end touches zero."
+
+**VI — "Hơn trong 98% số lần bootstrap" nghĩa là gì?** "Cứ 100 lần lấy mẫu lại thì có 98 lần
+ridge đạt điểm cao hơn persistence. Khoảng tin cậy của hiệu là 0,00 đến 0,20, nên lợi ích dương
+nhưng cận dưới chạm 0."
 
 ---
 
