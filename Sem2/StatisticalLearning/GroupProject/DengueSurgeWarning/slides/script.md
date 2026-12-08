@@ -11,7 +11,7 @@ report và `analysis/outputs/`.
 | Part | Presenter | Slides | Time |
 |---|---|---|---|
 | 1. Question and data | Nguyen Thi Quynh Thu | 1–7 | ~4:30 |
-| 2. Methods and main results | Tran Duy Tai | 8–12 | ~5:20 |
+| 2. Methods and main results | Tran Duy Tai | 8–12 | ~5:40 |
 | 3. Decision use and conclusions | Do Nhat Thanh | 13–18 | ~5:00 |
 
 ---
@@ -119,7 +119,7 @@ dựng và kiểm định mô hình.
 
 ---
 
-## Part 2 — Tran Duy Tai (slides 8–12, ~5:20)
+## Part 2 — Tran Duy Tai (slides 8–12, ~5:40)
 
 ### Slide 8 · Models (1:20)
 
@@ -231,21 +231,58 @@ chọn một ngưỡng, nhóm dùng chi phí: nếu bỏ sót một đợt dịc
 động khi xác suất từ 0,2 trở lên. Nhóm cũng kiểm tra calibration, tức 20% có thật là 20% không,
 bằng Brier score.
 
-### Slide 11 · All targets (1:00)
+### Slide 11 · All targets (1:20)
 
-**EN.** This heatmap shows every model on every target. The numbers are PR-AUC; blue means better
-than persistence, red means worse. For the level surges, A and S, persistence already scores 0.93
-and 0.97, and no model clearly beats it. In other words, much of what looks like forecasting is
-simply "the wave is still going". The weather-only model scores 0.34 and 0.16, close to the base
-rate. The blue cells are for growth and for S-onset, where the count models do better. But please
-look at the number of positive weeks under each column — S-onset has only five.
+**EN.** This heatmap shows every model on every target. Each row is a model; each column is one
+surge definition at one horizon, and the number under it is how many surge weeks it has in
+development. The numbers in the cells are PR-AUC. The colour compares each model with
+persistence: blue is better, red is worse, white is a tie. The top row is the base rate, so it
+tells us what guessing would score.
 
-**VI.** Bảng nhiệt này cho thấy mọi mô hình trên mọi mục tiêu. Con số là PR-AUC; màu xanh là tốt
-hơn persistence, màu đỏ là kém hơn. Với bùng dịch theo mức, A và S, persistence đã đạt 0,93 và
-0,97, và không mô hình nào thắng rõ ràng. Nói cách khác, phần lớn cái trông như dự báo thực ra chỉ
-là "đợt dịch vẫn đang tiếp diễn". Mô hình chỉ dùng thời tiết đạt 0,34 và 0,16, gần tỷ lệ nền. Các ô
-xanh nằm ở tăng trưởng và S-onset, nơi mô hình đếm làm tốt hơn. Nhưng hãy nhìn số tuần dương tính
-dưới mỗi cột: S-onset chỉ có 5 tuần.
+Three patterns stand out. First, the level surges, A and S. Persistence already scores 0.93 and
+0.97 one week ahead, and the best models only tie. Much of what looks like forecasting is
+simply "the wave is still going". Second, the weather-only row is red everywhere: 0.34 and
+0.16, close to the base rate. Weather alone does not tell us which weeks will surge. Third, the
+blue cells sit in growth and S-onset, the early-warning targets. For growth one week ahead,
+ridge reaches 0.26 against 0.17 for persistence. For S-onset it reaches 0.89 against 0.26. But
+look at the counts under those columns: S-onset has only five positive weeks, so we read it as
+a promising sign, not a firm result.
+
+**VI.** Bảng nhiệt này cho thấy mọi mô hình trên mọi mục tiêu. Mỗi hàng là một mô hình; mỗi cột
+là một định nghĩa surge ở một tầm dự báo, con số bên dưới là số tuần surge trong giai đoạn phát
+triển. Số trong ô là PR-AUC. Màu so sánh mỗi mô hình với persistence: xanh là tốt hơn, đỏ là kém
+hơn, trắng là ngang nhau. Hàng trên cùng là tỉ lệ nền, tức là mức điểm của việc đoán mò.
+
+Có ba điều nổi bật. Thứ nhất, surge theo mức, A và S. Persistence đã đạt 0,93 và 0,97 khi dự báo
+một tuần, và mô hình tốt nhất cũng chỉ ngang bằng. Phần lớn cái trông như dự báo thực ra chỉ là
+"đợt dịch vẫn đang tiếp diễn". Thứ hai, hàng chỉ dùng thời tiết đỏ ở mọi cột: 0,34 và 0,16, gần tỉ
+lệ nền. Thời tiết một mình không cho biết tuần nào sẽ có surge. Thứ ba, các ô xanh nằm ở tăng
+trưởng và S-onset, tức các mục tiêu cảnh báo sớm. Với tăng trưởng một tuần, ridge đạt 0,26 so với
+0,17 của persistence. Với S-onset, ridge đạt 0,89 so với 0,26. Nhưng hãy nhìn số tuần dưới các cột
+đó: S-onset chỉ có 5 tuần dương tính, nên nhóm xem đây là tín hiệu đáng chú ý, chưa phải kết quả
+chắc chắn.
+
+#### Slide 11 · If asked: more detail / Nếu được hỏi: chi tiết hơn
+
+**EN — Horizons.** Skill falls as the horizon grows. For A, persistence drops from 0.93 at one
+week to 0.77 at four weeks, because a wave can end within a month. **Onset.** Removing the weeks
+already above the line makes persistence fall to about 0.2–0.3. No model is reliably good for
+A-onset (best about 0.3). For S-onset, ridge stays ahead at all three horizons (0.89, 0.60,
+0.68), with 5, 6 and 11 positives. **Seasonal baseline.** It beats persistence for growth two
+and four weeks ahead (0.25 and 0.27 against 0.17 and 0.16), so the time of year carries some
+information about when waves start. **Intervals.** For growth one week ahead, the 95% interval
+of ridge minus persistence is 0.00 to 0.20, so the gain is just above zero. For S-onset it is
+0.29 to 0.70, clearly positive, but based on five events.
+
+**VI — Tầm dự báo.** Độ chính xác giảm khi nhìn xa hơn. Với A, persistence giảm từ 0,93 (1 tuần)
+xuống 0,77 (4 tuần), vì một đợt dịch có thể kết thúc trong vòng một tháng. **Onset.** Khi bỏ các
+tuần đã ở trên ngưỡng, persistence tụt còn khoảng 0,2–0,3. Không mô hình nào tốt ổn định cho
+A-onset (cao nhất khoảng 0,3). Với S-onset, ridge dẫn trước ở cả ba tầm (0,89; 0,60; 0,68), với 5,
+6 và 11 tuần dương tính. **Baseline theo mùa.** Nó thắng persistence ở tăng trưởng 2 và 4 tuần
+(0,25 và 0,27 so với 0,17 và 0,16), nghĩa là thời điểm trong năm có chứa thông tin về lúc đợt dịch
+bắt đầu. **Khoảng tin cậy.** Với tăng trưởng 1 tuần, khoảng tin cậy 95% của hiệu ridge −
+persistence là 0,00 đến 0,20, tức lợi ích chỉ vừa trên 0. Với S-onset là 0,29 đến 0,70, rõ ràng
+dương, nhưng chỉ dựa trên 5 sự kiện.
 
 ### Slide 12 · Next week with intervals (1:00)
 
