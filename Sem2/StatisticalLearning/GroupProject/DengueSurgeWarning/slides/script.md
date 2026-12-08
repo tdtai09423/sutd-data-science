@@ -2,16 +2,16 @@
 
 Deck: `slides/deck.html` (19 slides). Target length about 14 minutes, then 5-7 minutes of
 questions. Each slide has the English text to say, then a Vietnamese version for understanding
-and rehearsal. Numbers match the report and `outputs/`.
+and rehearsal. Numbers match the report and `analysis/outputs/`.
 
 Bộ slide: `slides/deck.html` (19 slide). Thời lượng mục tiêu khoảng 14 phút, sau đó 5–7 phút hỏi
 đáp. Mỗi slide có phần tiếng Anh để nói, kèm bản tiếng Việt để hiểu và tập. Các con số khớp với
-report và `outputs/`.
+report và `analysis/outputs/`.
 
 | Part | Presenter | Slides | Time |
 |---|---|---|---|
 | 1. Question and data | Nguyen Thi Quynh Thu | 1–7 | ~4:30 |
-| 2. Methods and main results | Tran Duy Tai | 8–12 | ~5:00 |
+| 2. Methods and main results | Tran Duy Tai | 8–12 | ~5:20 |
 | 3. Decision use and conclusions | Do Nhat Thanh | 13–18 | ~5:00 |
 
 ---
@@ -119,9 +119,9 @@ dựng và kiểm định mô hình.
 
 ---
 
-## Part 2 — Tran Duy Tai (slides 8–12, ~5:00)
+## Part 2 — Tran Duy Tai (slides 8–12, ~5:20)
 
-### Slide 8 · Models (1:00)
+### Slide 8 · Models (1:20)
 
 **EN.** Thank you, Thu. Every model here tests one idea from the exploration. We start with
 baselines, because a model is only useful if it beats something simple. Persistence says next
@@ -129,9 +129,14 @@ week looks like this week. The seasonal baseline says next week looks like this 
 Then logistic regression on fifteen case features — the level, lags, rolling means and recent
 growth — and versions with weather only and with everything. The full model has 57 features but
 few surges, so it can overfit; lasso uses an L1 penalty to drop weak features. Trees and random
-forests check for non-linear effects. Finally, because counts grow multiplicatively, we fit
-count models — Poisson and ridge on log counts — and convert the forecast count into the
-probability of crossing each surge line.
+forests check for non-linear effects. A tree can learn a rule such as "cases rose for two weeks
+and it is the mid-year season, so the risk is high". That rule combines an interaction with a
+threshold, and logistic regression cannot fit it unless we add it by hand. The depth-3 tree
+stays readable; the forest averages 300 trees to be more stable. Finally, counts grow
+multiplicatively: a wave that grows 30% a week goes from 100 to 130 to 169 cases, which is a
+straight line on the log scale. So we fit count models — Poisson and ridge on log counts — that
+forecast next week's count once, then ask how likely that forecast is to cross each surge line.
+One count forecast serves every surge definition.
 
 **VI.** Cảm ơn Thu. Mỗi mô hình ở đây kiểm tra một ý từ phần khám phá dữ liệu. Nhóm bắt đầu với
 mô hình nền, vì một mô hình chỉ có ích nếu thắng được cái đơn giản. Persistence nói tuần sau giống
@@ -139,8 +144,52 @@ tuần này. Mô hình nền theo mùa nói tuần sau giống thời điểm n�
 quy logistic trên 15 đặc trưng số ca, gồm mức hiện tại, độ trễ, trung bình trượt và tốc độ tăng
 gần đây, cùng các phiên bản chỉ dùng thời tiết và dùng tất cả. Mô hình đầy đủ có 57 đặc trưng
 nhưng ít đợt dịch, nên dễ overfit; lasso dùng phạt L1 để loại đặc trưng yếu. Cây quyết định và
-random forest kiểm tra quan hệ phi tuyến. Cuối cùng, vì số ca tăng theo cấp số nhân, nhóm dùng mô
-hình đếm, Poisson và ridge trên log số ca, rồi đổi số ca dự báo thành xác suất vượt từng ngưỡng.
+random forest kiểm tra quan hệ phi tuyến. Một cây có thể học quy tắc kiểu "số ca đã tăng hai tuần
+liền và đang vào mùa giữa năm thì rủi ro cao". Quy tắc đó vừa có tương tác giữa hai biến, vừa có
+ngưỡng, và hồi quy logistic không học được nếu nhóm không tự thêm vào. Cây độ sâu 3 vẫn dễ đọc;
+random forest lấy trung bình 300 cây nên ổn định hơn. Cuối cùng, số ca tăng theo cấp số nhân: một
+đợt dịch tăng 30% mỗi tuần đi từ 100 lên 130 rồi 169 ca, tức là một đường thẳng trên thang log. Vì
+vậy nhóm dùng mô hình đếm, Poisson và ridge trên log số ca, dự báo số ca tuần sau một lần, rồi hỏi
+khả năng con số đó vượt từng ngưỡng surge là bao nhiêu. Một dự báo số ca dùng được cho mọi định
+nghĩa surge.
+
+#### Slide 8 · If asked: the last two rows in more detail / Nếu được hỏi: giải thích kỹ hai dòng cuối
+
+**EN — Trees.** A CART tree splits the data again and again on one feature at a time, for
+example "growth over the last week > 0.2?", then "week of year between 20 and 35?". Each leaf
+gives the share of surge weeks. With depth 3 there are at most eight leaves, and each leaf needs
+at least 20 weeks, so the tree cannot memorise single outbreaks. A random forest grows 300 such
+trees, each on a bootstrap sample and with a random subset of features at each split, and
+averages their probabilities. In our results the tree is below persistence on every one-week
+target. The forest helps only for growth (PR-AUC 0.25 against 0.17), close to ridge, and is
+weaker on the level targets, so extra flexibility mainly helps when the question is about change.
+
+**VI — Cây.** Cây CART chia dữ liệu lần lượt theo từng đặc trưng, ví dụ "tốc độ tăng tuần qua
+> 0,2?", rồi "tuần trong năm từ 20 đến 35?". Mỗi lá cho tỉ lệ tuần có surge. Độ sâu 3 nghĩa là tối
+đa 8 lá, mỗi lá cần ít nhất 20 tuần, nên cây không học thuộc từng đợt dịch riêng lẻ. Random forest
+trồng 300 cây như vậy, mỗi cây trên một mẫu bootstrap và chỉ xét một phần ngẫu nhiên các đặc
+trưng ở mỗi lần chia, rồi lấy trung bình xác suất. Trong kết quả, cây đơn thua persistence ở mọi
+mục tiêu 1 tuần. Random forest chỉ giúp ở mục tiêu tăng trưởng (PR-AUC 0,25 so với 0,17), gần bằng
+ridge, nhưng yếu hơn ở các mục tiêu theo mức, nên độ linh hoạt chủ yếu có ích khi câu hỏi là về
+sự thay đổi.
+
+**EN — Count models.** Poisson regression models the log of the expected count as a linear
+function of the features, so each feature multiplies the expected count rather than adding to
+it. Ridge regression on log(1+y) does the same on the log scale, with an L2 penalty that shrinks
+the many correlated lags instead of dropping them. To get a probability we assume the log count
+is normal around the forecast, with spread equal to the residual SD in the training window, and
+take the probability above the surge line. Example: forecast 300 cases, threshold 350, SD 0.2 on
+the log scale; (log 351 − log 301) / 0.2 ≈ 0.77, so P(surge) ≈ 22%, just above our 20% alarm
+level. This is why ridge helps growth targets: PR-AUC 0.26 against 0.17 for persistence.
+
+**VI — Mô hình đếm.** Hồi quy Poisson mô hình log của số ca kỳ vọng là hàm tuyến tính của các
+đặc trưng, nên mỗi đặc trưng *nhân* số ca kỳ vọng lên chứ không *cộng* thêm. Ridge trên log(1+y)
+làm điều tương tự trên thang log, với phạt L2 co nhỏ các độ trễ tương quan với nhau thay vì loại
+hẳn. Để có xác suất, nhóm giả sử log số ca phân phối chuẩn quanh giá trị dự báo, độ lệch chuẩn
+bằng SD phần dư trong cửa sổ huấn luyện, rồi lấy xác suất vượt ngưỡng surge. Ví dụ: dự báo 300
+ca, ngưỡng 350, SD 0,2 trên thang log; (log 351 − log 301) / 0,2 ≈ 0,77, nên P(surge) ≈ 22%, vừa
+trên mức báo động 20%. Đây là lý do ridge giúp ích cho mục tiêu tăng trưởng: PR-AUC 0,26 so với
+0,17 của persistence.
 
 ### Slide 9 · Validation (1:00)
 

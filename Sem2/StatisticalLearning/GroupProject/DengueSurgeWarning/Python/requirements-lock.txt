@@ -1,5 +1,5 @@
 # Exact versions used for the final run (Python 3.9.6).
-# Install with: pip install -r requirements-lock.txt
+# Install with: pip install -r Python/requirements-lock.txt
 certifi==2026.10.23
 charset-normalizer==3.5.2
 contourpy==1.3.0

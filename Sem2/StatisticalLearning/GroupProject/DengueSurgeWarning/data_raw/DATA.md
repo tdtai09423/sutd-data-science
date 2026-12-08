@@ -6,7 +6,7 @@ measurements. The NEA dengue-cluster snapshot is fetched for context only and is
 any model. It contains locality polygons and cluster case counts, never individual records.
 
 Retrieval is fully scripted with `analysis/run.py fetch`. Every download is logged in
-[`data_raw/MANIFEST.json`](../data_raw/MANIFEST.json) with:
+[`data_raw/MANIFEST.json`](MANIFEST.json) with:
 
 * retrieval time;
 * URL or API query and its parameters;
@@ -100,7 +100,7 @@ All predictors are known at the end of week *t*. `y` is weekly DF.
 Cases and weather are joined on `week_start` with a left join on the case weeks. Weather lags are
 computed on the longer weather series before the join, so no case week loses rows.
 
-## 5. Quality checks (`outputs/build_summary.md`)
+## 5. Quality checks (`analysis/outputs/build_summary.md`)
 
 * **Duplicates and gaps**: 0 duplicated epi weeks and 0 missing case weeks.
 * **Large jumps**: 7 weeks have a week-on-week |log change| above 0.5. All fall around Chinese New

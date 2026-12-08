@@ -16,7 +16,7 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Python"))
 
 from dengue import build, eda, features, fetch, inspect_data, modeling, peak  # noqa: E402
 from dengue.config import load_config  # noqa: E402

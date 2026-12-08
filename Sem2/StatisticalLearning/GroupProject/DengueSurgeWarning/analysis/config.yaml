@@ -6,7 +6,7 @@ paths:
   raw: data_raw
   interim: data_processed/interim
   processed: data_processed
-  outputs: outputs
+  outputs: analysis/outputs
 
 datagov:
   # Optional: put an API key in this env variable for higher rate limits.

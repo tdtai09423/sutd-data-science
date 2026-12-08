@@ -16,7 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
-TAB = ROOT / "outputs/tables"
+TAB = ROOT / "analysis/outputs/tables"
 FIG = ROOT / "figures"
 shutil.rmtree(FIG, ignore_errors=True)
 FIG.mkdir()
@@ -37,7 +37,7 @@ pooled = pooled_all[pooled_all.period == "development"].copy()
 holdout = pooled_all[pooled_all.period == "holdout"].copy()
 by_year = pd.read_csv(TAB / "model_cv_by_year.csv")
 imp = pd.read_csv(TAB / "feature_importance.csv")
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "Python"))
 from dengue.modeling import metrics  # noqa: E402
 
 # cost trade-off recomputed on the development period only (the holdout is not used for choices)
@@ -180,7 +180,7 @@ plt.close(fig)
 
 
 # 5. calibration (from pipeline) --------------------------------------------
-shutil.copy(ROOT / "outputs/figures/model_calibration.png", FIG / "05_calibration_h1.png")
+shutil.copy(ROOT / "analysis/outputs/figures/model_calibration.png", FIG / "05_calibration_h1.png")
 
 
 # 6. operational trade-off: recall vs alarms per year -----------------------
@@ -285,8 +285,8 @@ if len(holdout):
 for src, dst in [("eda_seasonality.png", "10a_eda_seasonality.png"),
                  ("eda_lagged_corr.png", "10b_eda_weather_lag_corr.png"),
                  ("eda_cases_vs_weather.png", "10c_eda_cases_vs_weather.png")]:
-    shutil.copy(ROOT / "outputs/figures" / src, FIG / dst)
-for f in sorted((ROOT / "outputs/figures").glob("model_best_*_h1.png")):
+    shutil.copy(ROOT / "analysis/outputs/figures" / src, FIG / dst)
+for f in sorted((ROOT / "analysis/outputs/figures").glob("model_best_*_h1.png")):
     shutil.copy(f, FIG / f"11_{f.name}")
 
 # key numbers ---------------------------------------------------------------

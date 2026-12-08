@@ -3,6 +3,7 @@
 data_raw/*
 !data_raw/.gitkeep
 !data_raw/MANIFEST.json
+!data_raw/DATA.md
 # derived tables are recreated by the pipeline; the analysis-ready weekly snapshots are kept
 data_processed/**/*
 !data_processed/brief/
